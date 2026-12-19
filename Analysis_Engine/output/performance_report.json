@@ -1,0 +1,78 @@
+{
+    "schema_version": "1.0",
+    "threshold_seconds": 0.02,
+    "totals": {
+        "input_event_count": 4,
+        "completed_task_count": 2,
+        "completed_wait_count": 0,
+        "sample_event_count": 0,
+        "warning_count": 1
+    },
+    "tasks": [
+        {
+            "task_id": "task-1",
+            "task_name": "task-1",
+            "execution_count": 1,
+            "total_execution_seconds": 0.05,
+            "max_execution_seconds": 0.05,
+            "average_execution_seconds": 0.05
+        },
+        {
+            "task_id": "task-2",
+            "task_name": "task-2",
+            "execution_count": 1,
+            "total_execution_seconds": 0.01,
+            "max_execution_seconds": 0.01,
+            "average_execution_seconds": 0.01
+        }
+    ],
+    "threads": [
+        {
+            "thread_id": "thread-1",
+            "completed_task_count": 2,
+            "total_task_execution_seconds": 0.06,
+            "completed_wait_count": 0,
+            "total_wait_seconds": 0.0,
+            "sample_count": 0
+        }
+    ],
+    "task_executions": [
+        {
+            "task_id": "task-1",
+            "thread_id": "thread-1",
+            "task_name": "task-1",
+            "start_timestamp": 1.0,
+            "end_timestamp": 1.05,
+            "duration_seconds": 0.05
+        },
+        {
+            "task_id": "task-2",
+            "thread_id": "thread-1",
+            "task_name": "task-2",
+            "start_timestamp": 2.0,
+            "end_timestamp": 2.01,
+            "duration_seconds": 0.01
+        }
+    ],
+    "wait_intervals": [],
+    "samples_by_task": {},
+    "warnings": [
+        {
+            "kind": "long_task",
+            "task_id": "task-1",
+            "thread_id": "thread-1",
+            "duration_seconds": 0.05,
+            "threshold_seconds": 0.02,
+            "message": "Measured task duration exceeded the configured threshold; this is an indicator, not a confirmed cause."
+        }
+    ],
+    "interpretation": {
+        "measured_facts": [
+            "Durations are calculated from matched start/end timestamps.",
+            "Sample counts are counts of received sample events."
+        ],
+        "heuristic_warnings": [
+            "long_task means duration exceeded the configured threshold; it does not prove the task caused a performance problem."
+        ]
+    }
+}
